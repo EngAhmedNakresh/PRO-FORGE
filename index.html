@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro-Forge | لوحة التحكم المتكاملة</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="error-toast hidden" id="auth-error" role="alert">
+        <span class="error-toast-icon">!</span>
+        <div class="error-toast-content">
+            <strong>حدث خطأ</strong>
+            <p id="err_txt">من فضلك راجع البيانات وحاول مرة تانية.</p>
+        </div>
+    </div>
+
+    <div class="dashboard-wrapper">
+        <!-- 1. الشريط الجانبي (Sidebar) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>🎯 PRO-FORGE</h3>
+                <span>لوحة الكابتن الذكية</span>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <!-- كلاس active بيحدد المكان الحالي -->
+                <a href="#" class="menu-item active" id="link-main"><span class="menu-icon">📊</span><span class="menu-label">الرئيسية</span></a>
+                <a href="#" class="menu-item" id="link-members"><span class="menu-icon">👥</span><span class="menu-label">الأعضاء</span></a>
+                <a href="#" class="menu-item" id="link-store"><span class="menu-icon">🛍️</span><span class="menu-label">المتجر</span></a>
+                <a href="#" class="menu-item" id="link-settings"><span class="menu-icon">⚙️</span><span class="menu-label">الإعدادات</span></a>
+            </nav>
+            
+            <div class="user-profile-zone">
+                <div class="avatar" id="user-avatar">أ</div>
+                <div class="user-info">
+                    <h5 id="logged-user-name">أحمد صلاح</h5>
+                    <button id="logout-btn" aria-label="تسجيل الخروج"><span class="logout-icon">↪</span><span class="logout-label">تسجيل الخروج</span></button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 2. المحتوى الرئيسي (Main Content) -->
+        <main class="main-body">
+            
+            <!-- الهيدر العلوي الثابت -->
+            <header class="top-header">  
+                <h2>منصة الإدارة الذكية</h2>
+                <div class="date-badge" id="current-date">
+                    <span id="day"></span>,
+                    <span id="num_day"></span>
+                    <span id="MON"></span>
+                    <span id="Y"></span>
+                </div>
+            </header>
+
+            <!-- كروت العدادات والإحصائيات الثابتة -->
+            <section class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-info">
+                        <span>إجمالي المشتركين</span>
+                        <h3 id="dash-total-members">1,240</h3>
+                    </div>
+                    <div class="stat-icon member-ico">👥</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-info">
+                        <span>الاشتراكات النشطة</span>
+                        <h3 id="dash-active-members">850</h3>
+                    </div>
+                    <div class="stat-icon active-ico">⚡</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-info">
+                        <span>مبيعات المتجر</span>
+                        <h3 id="dash-store-sales">14,200 ج.م</h3>
+                    </div>
+                    <div class="stat-icon sales-ico">🛒</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-info">
+                        <span>الخزنة والأرباح</span>
+                        <h3 id="dash-net-profit">98,500 ج.م</h3>
+                    </div>
+                    <div class="stat-icon cash-ico">💰</div>
+                </div>
+            </section>
+
+            <!-- ========================================================== -->
+            <!-- [القسم الأول: الرئيسية] - ظاهر كحالة بدئية -->
+            <!-- ========================================================== -->
+            <div id="sec-main" class="dash-section">
+                <div class="welcome-banner">
+                    <h1>مرحباً بك مجدداً، كابتن <span id="name_title"></span>! 👋</h1>
+                    <p>السيستم يعمل بكفاءة عالية اليوم. لديك 5 اشتراكات جديدة تحتاج مراجعة وتفعيل كروت النيون الفورية.</p>
+                </div>
+                
+                <div class="quick-overview-grid">
+                    <div class="glass-card">
+                        <h3>📈 مؤشر الأداء الأسبوعي</h3>
+                        <div class="placeholder-chart">
+                            <!-- ديزاين رسم بياني بالـ CSS فقط كشكل جمالي للبورتفوليو -->
+                            <div class="bar" style="height: 40%"><span>أحد</span></div>
+                            <div class="bar" style="height: 70%"><span>اثنين</span></div>
+                            <div class="bar" style="height: 55%"><span>ثلاثاء</span></div>
+                            <div class="bar" style="height: 90%"><span>أربعاء</span></div>
+                            <div class="bar" style="height: 85%"><span>خميس</span></div>
+                        </div>
+                    </div>
+                    <div class="glass-card expiry-alert-card">
+                        <h3>⏳ إشعار انتهاء اشتراك المتدربين</h3>
+                        <div class="expiry-alert">
+                            <div class="expiry-icon">!</div>
+                            <div class="expiry-content">
+                                <strong><span id="inactive_members"></span> اشتراكات تحتاج متابعة اليوم</strong>
+                                <p>راجع بيانات المتدربين القريبة من الانتهاء وجهز إشعار التجديد قبل إيقاف الكارت التدريبي.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- [القسم الثاني: الكباتن والأعضاء] - مخفي بكلاس hidden -->
+            <!-- ========================================================== -->
+            <div id="sec-members" class="dash-section hidden">
+                <div class="content-grid">
+                    
+                    <!-- فورم الـ CRUD الاحترافي -->
+                    <section class="glass-card">
+                        <h3 id="form-header-title">➕ إدارة بيانات الأبطال</h3>
+                        <form id="member-master-form">
+                            <input type="hidden" id="target-id">
+                            
+                            <div class="field-group">
+                                <label>اسم المشترك الثلاثي:</label>
+                                <input type="text" id="m-name" placeholder="محمد رأفت محمد">
+                            </div>
+
+                            <div class="row-fields">
+                                <div class="field-group">
+                                    <label>الوزن الحالي (كجم):</label>
+                                    <input type="number" id="m-weight" placeholder="85">
+                                </div>
+                                <div class="field-group">
+                                    <label>الوزن المستهدف:</label>
+                                    <input type="number" id="m-target" placeholder="75">
+                                </div>
+                            </div>
+
+                            <div class="row-fields">
+                                <div class="field-group">
+                                    <label>باقة التدريب والمتابعة:</label>
+                                    <select id="m-plan">
+                                        <option value="Regular">العادية (300 ج.م)</option>
+                                        <option value="VIP">VIP تدريب (500 ج.م)</option>
+                                        <option value="VIP_Plus">VIP + مكملات (700 ج.م)</option>
+                                    </select>
+                                </div>
+                                <div class="field-group">
+                                    <label>مشتريات إضافية (ج.م):</label>
+                                    <input type="number" id="m-sales" value="0">
+                                </div>
+                            </div>
+
+                            <div class="field-group">
+                                <label>تاريخ انتهاء الاشتراك:</label>
+                                <input type="date" id="m-expiry-date">
+                            </div>
+
+                            <div class="status-zone">
+                                <input type="checkbox" id="m-active" checked>
+                                <label for="m-active">تفعيل حالة الكارت الفوري</label>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" id="master-save-btn" class="btn btn-save">اعتماد الحفظ بالنظام</button>
+                                <button type="button" id="master-cancel-btn" class="btn btn-cancel hidden">إلغاء التعديل</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- جدول كشف البيانات والبحث الفلترة -->
+                    <section class="glass-card table-card">
+                        <div class="table-controls">
+                            <h3>👥 كشوفات المشتركين والتقدم</h3>
+                            <div class="filter-group">
+                                <input type="text" id="live-search" placeholder="ابحث بالاسم أو الباقة...">
+                                <select id="live-filter">
+                                    <option value="all">جميع الحالات</option>
+                                    <option value="active">نشط فقط</option>
+                                    <option value="inactive">مُعلق فقط</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>كود</th>
+                                        <th>البطل</th>
+                                        <th>الوزن (حالي/مستهدف)</th>
+                                        <th>الباقة</th>
+                                        <th>المشتريات</th>
+                                        <th>تاريخ الانتهاء</th>
+                                        <th>الحالة</th>
+                                        <th>إجراءات الكابتن</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="master-table-body">
+                                    <!-- داتا تجريبية لتوضيح التصميم الفخم للجدول -->
+                                    
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- [القسم الثالث: متجر المكملات] - مخفي بكلاس hidden -->
+            <!-- ========================================================== -->
+            <div id="sec-store" class="dash-section hidden">
+                <div class="store-header">
+                    <h2>🛍️ متجر الكابتن للمكملات الغذائية (Store)</h2>
+                    <p>إدارة مخزون الوي بروتين، الكرياتين، والأمينو مع حساب نسب الأرباح الإضافية.</p>
+                </div>
+                
+                <div class="store-products-grid">
+                    <div class="product-card">
+                        <div class="p-icon">🥤</div>
+                        <h4>Whey Protein Isolate</h4>
+                        <p class="p-price">2,400 ج.م</p>
+                        <span class="stock-badge">المخزون: 12 قطعة</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="p-icon">⚡</div>
+                        <h4>Creatine Monohydrate</h4>
+                        <p class="p-price">950 ج.م</p>
+                        <span class="stock-badge">المخزون: 4 قطع</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="p-icon">💊</div>
+                        <h4>BCAA Energy</h4>
+                        <p class="p-price">1,100 ج.م</p>
+                        <span class="stock-badge out">منتهي من المخزن</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================== -->
+            <!-- [القسم الرابع: الإعدادات] - مخفي بكلاس hidden -->
+            <!-- ========================================================== -->
+            <div id="sec-settings" class="dash-section hidden">
+                <div class="glass-card" style="max-width: 600px;">
+                    <h3>⚙️ إعدادات النظام المتقدمة</h3>
+                    <p style="color: var(--text-gray); margin-bottom: 20px; font-size: 0.9rem;">يمكنك هنا التحكم في تهيئة قواعد البيانات وتصفير الخزنة.</p>
+                    <button class="btn btn-cancel" style="background: #ef4444; color: white;" id="cancel_all">تصفير وإخلاء الـ Local Storage بالكامل</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+
+
+    <script src="js/script.js"></script>
+</body>
+</html>
